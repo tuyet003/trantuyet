@@ -129,107 +129,146 @@ section {
   width: 100%;
 }
 
+/* ===== MINIMAL GALLERY ===== */
 
-/* ===== FILTER BAR ===== */
+body {
+  background: #f7f6f2;
+}
+
+/* FILTER BAR */
+
 .filter-bar {
+  width: 88%;
+  max-width: 1500px;
+  margin: 55px auto 35px;
   display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin: 40px 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 25px;
+  border-bottom: 1px solid #deddd8;
+  padding: 0 0 17px;
 }
 
 .filter-item {
   position: relative;
-  display: inline-block;
-  padding-bottom: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  color: #999;
   cursor: pointer;
-  text-decoration: none;
-  color: black;
+  transition: color .3s ease;
+  padding-bottom: 4px;
+}
+
+.filter-item:hover,
+.filter-item.active {
+  color: #171717;
+}
+
+.filter-item.active {
+  font-weight: 600;
 }
 
 .filter-item::after {
   content: "";
   position: absolute;
+  bottom: -18px;
   left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background: #000;
-  transition: width 0.3s ease;
-}
-
-.filter-item.active::after {
-  width: 100%;
-}
-
-/* ===== GALLERY ===== */
-.gallery {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 16px;
-   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 20px;
-  justify-content: center;
- 
-}
-
-.gallery-item {
-  text-align: center;
-  cursor: pointer;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  transition: transform 0.3s;
-}
-.gallery-item.hide {
-  display: none;
-}
-
-.title {
-  margin-top: 10px;
-  font-weight: bold;
-}
-
-/* ===== FILTER BAR ===== */
-.filter-bar {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin: 40px 0;
-}
-
-/* ITEM */
-.filter-item {
-  position: relative;
-  font-size: 14px;
-  cursor: pointer;
-  padding-bottom: 6px;
-  display: inline-block;   /* 🔥 BẮT BUỘC */
-}
-
-/* LINE */
-.filter-item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
   width: 0;
   height: 1px;
-  background: #000;
-  transition: width 0.3s ease;
+  background: #171717;
+  transition: width .3s ease;
 }
 
-/* ACTIVE */
 .filter-item.active::after {
   width: 100%;
 }
+.gallery-item {
+  will-change: opacity, transform;
+}
 
+/* GALLERY */
+
+.gallery {
+  width: 88%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px 24px;
+}
+.gallery-item {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.img-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #eeece7;
+}
+
+.img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .7s ease;
+}
+
+.gallery-item:hover .img-wrap img {
+  transform: scale(1.025);
+}
+
+.gallery-item .title {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777;
+  padding-top: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: transparent;
+  border-top: 1px solid #deddd8;
+  color: #888;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 28px 15px;
+  margin-top: 90px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .filter-bar {
+    width: 92%;
+    margin: 35px auto 25px;
+    gap: 12px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .filter-item {
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .gallery {
+    width: 92%;
+    gap: 25px 12px;
+  }
+
+  .gallery-item .title {
+    font-size: 9px;
+  }
+}
+
+
+/* ===== FILTER BAR ===== */
 
 /* FOOTER KẾT TRANG */
 .footer {
@@ -242,18 +281,6 @@ section {
 
 }
 
-/* iPad & tablet */
-@media (min-width: 834px) and (max-width: 1300px) {
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  justify-content: center;
-   padding: 0 50px;
-    /* cách lề 2 bên */
-}
-
-}
 
 /* iPad & tablet */
 @media (min-width: 834px) and (max-width: 1100px) {
@@ -266,13 +293,6 @@ section {
   }
 
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  justify-content: center;
-   padding: 0 50px;
-    /* cách lề 2 bên */
-}
 
   .logo {
     position: relative;

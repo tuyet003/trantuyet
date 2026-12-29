@@ -134,62 +134,59 @@ body {
 }
 
 /* ================= BOX ================= */
-.box {
-  width: 250px;
-  background: #e8e8e8;
-  padding: 20px;
-  border: 2px solid #f1f1f1;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f7f6f2;
+  color: #2b2a27;
+  font: 300 1rem/1.6 'Noto Serif', serif;
+  padding-bottom: 64px;
 }
 
-/* ================= SKILLS ================= */
-.skills-box h1 {
-  font-size: 18px;
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.skill {
-  margin-bottom: 10px;
-  max-width: 200px;
-}
-
-.skill span {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 5px;
-  font-size: 14px;
-}
-
-.progress {
-  background: #f3f3f3;
-  height: 5px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0;
-  background: #8f8f8f;
-  border-radius: 10px;
-  transition: width 1.5s ease-in-out;
-}
-
-/* ================= GRID ================= */
-.two-column {
+section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 18px 32px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 150px;
+  gap: 24px 64px;
 }
-.about-image {
-    width: 100%;
-    max-width: 320px;   /* hoặc 400px tùy ý */
-    height: auto;
- 
-    display: block;
-    border-radius: px; /* tùy chọn */
+
+.about {
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 40px;
+}
+
+h1 { font-weight: 300; font-size: 2.8rem; margin-bottom: 24px; }
+h2 { font-weight: 400; font-size: 1rem; }
+img { width: 100%; max-width: 180px; justify-self: end; }
+  img { justify-self: start; max-width: 180px; }
+  img { translate: 34px 0; } 
+.row { grid-template-columns: 1fr 2fr; }
+.row p { margin-bottom: 6px; }
+
+.skills p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 360px;
+  transition: opacity 1s, transform 1s, color .3s;
+}
+.skills b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.skills p:hover { color: #e85d22; }
+
+.skills.wait p { opacity: 0; transform: translateX(-28px); }
+
+@media (max-width: 760px) {
+  .about, .row { grid-template-columns: 1fr; gap: 16px; }
+  .about { padding-top: 40px; }
+  img { justify-self: start; max-width: 240px; }
+    img { translate: 2px 0; } 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills p { transition: none; }
 }
 /* ================= FOOTER ================= */
 .footer {
@@ -250,6 +247,6 @@ body {
   }
 
   .footer {
-    margin-top: 50px;
+    margin-top: px;
   }
 }
