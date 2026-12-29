@@ -383,16 +383,3 @@ body {
   }
 
 }
-.header .nav-prints {
-    position: relative;
-}
-
-.header .nav-prints::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -10px;
-    width: 100%;
-    height: 1px;
-    background-color: #fff;
-}
