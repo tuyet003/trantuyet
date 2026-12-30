@@ -231,7 +231,14 @@ img { width: 100%; max-width: 180px; justify-self: end; }
   .header {
     padding: 20px;
   }
-
+ .header a,
+  .header .menu-link,
+  .sidebar a,
+  .sidebar .menu-link {
+     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+ 
+    text-decoration: none;
+  }
   .logo {
     width: 23px;
   }
